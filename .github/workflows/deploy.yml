@@ -41,6 +41,8 @@ jobs:
             fi
           fi
           test -f _site/index.html
+          cp -f google*.html _site/ 2>/dev/null || true
+          cp -f BingSiteAuth.xml _site/ 2>/dev/null || true
           python3 - <<'PY'
           import os
           base = "https://huain12.github.io/diceroll/"
@@ -49,7 +51,7 @@ jobs:
               urls = []
               for dirpath, _, files in os.walk(root):
                   for f in sorted(files):
-                      if f.endswith(".html"):
+                      if f.endswith(".html") and not f.startswith("google"):
                           rel = os.path.relpath(os.path.join(dirpath, f), root).replace(os.sep, "/")
                           urls.append(base if rel == "index.html" else base + rel)
               urls = sorted(set(urls)) or [base]
